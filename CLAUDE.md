@@ -57,6 +57,7 @@ public/
     api.js           fetch wrapper: CSRF echo capture, 401 → auth screen
     state.js         single shared state object + tiny on/emit pub-sub + setView()
     nav.js           mobile pane navigation (#app[data-pane]), isMobile()
+    icons.js         inline SVG line icons (no emoji / icon font)
     util.js          $, $$, fmtDate, parseUtc (SQLite UTC quirk), escapeHtml, debounce
     views/           auth, library (folders+tags nav), noteList (date-grouped list,
                      search), editor (autosave, tags chips, archive, preview),

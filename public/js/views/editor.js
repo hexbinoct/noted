@@ -1,7 +1,8 @@
-import { $, fmtDate, escapeHtml } from '../util.js';
+import { $, $$, fmtDate, escapeHtml } from '../util.js';
 import { api } from '../api.js';
 import { state, setView, emit } from '../state.js';
 import { setPane } from '../nav.js';
+import { icon } from '../icons.js';
 
 const RETRY_DELAYS_MS = [1000, 3000];
 
@@ -22,7 +23,13 @@ function applyFormat(fmt, exitPreview) {
   btn.textContent = fmt === 'markdown' ? 'MD' : 'TXT';
   btn.classList.toggle('markdown', fmt === 'markdown');
   if (fmt === 'plain') editor.classList.remove('preview');
+  syncViewSwitch();
   if (editor.classList.contains('preview')) renderPreview();
+}
+
+function syncViewSwitch() {
+  const reading = $('#editor').classList.contains('preview');
+  $$('#view-switch button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.mode === 'read') === reading)));
 }
 
 function renderPreview() {
@@ -37,7 +44,7 @@ function renderPreview() {
 function updateArchiveButton() {
   const btn = $('#archive-note');
   const archived = !!state.currentNote?.archived_at;
-  btn.querySelector('.mi').textContent = archived ? '📤' : '🗄';
+  btn.querySelector('.mi').innerHTML = icon(archived ? 'unarchive' : 'archive');
   btn.querySelector('.ml').textContent = archived ? 'Unarchive' : 'Archive';
   btn.title = archived ? 'Unarchive' : 'Archive';
 }
@@ -117,6 +124,7 @@ export async function openPushed(item, { navigate = true } = {}) {
   // Default to markdown preview — Claude pushes markdown.
   applyFormat('markdown', false);
   editor.classList.add('preview');
+  syncViewSwitch();
   renderPreview();
   emit('pushed-changed');
   emit('active-changed');
@@ -219,11 +227,14 @@ export function initEditor() {
     }
   });
 
-  $('#preview-toggle').addEventListener('click', () => {
+  $('#view-switch').addEventListener('click', (e) => {
+    const mode = e.target.closest('[data-mode]')?.dataset.mode;
+    if (!mode) return;
     const isMd = state.currentNote?.format === 'markdown' || state.currentPushed;
     if (!isMd) return;
     const editor = $('#editor');
-    editor.classList.toggle('preview');
+    editor.classList.toggle('preview', mode === 'read');
+    syncViewSwitch();
     if (editor.classList.contains('preview')) renderPreview();
   });
 

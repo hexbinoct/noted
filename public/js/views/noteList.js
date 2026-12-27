@@ -118,7 +118,7 @@ export function renderNoteList() {
     html += `
       <div class="note-item ${state.currentNote?.id === n.id ? 'active' : ''}" data-note-id="${n.id}">
         <div class="note-item-title">${escapeHtml(n.title || 'Untitled')}</div>
-        <div class="note-item-preview">${escapeHtml((n.preview || '').replace(/\n/g, ' ').slice(0, 80)) || '<em>empty</em>'}</div>
+        <div class="note-item-preview">${escapeHtml((n.preview || '').replace(/^\s*(#{1,6}|>|[-*+]( \[[ xX]\])?)\s+/gm, '').replace(/```\w*/g, '').replace(/\n/g, ' ').slice(0, 140)) || '<em>No content</em>'}</div>
         <div class="note-item-meta">${fmtDate(n.updated_at)}${tags ? ' ' + tags : ''}</div>
       </div>`;
   }

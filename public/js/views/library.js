@@ -1,6 +1,7 @@
 import { $, escapeHtml } from '../util.js';
 import { api } from '../api.js';
 import { state, setView, emit } from '../state.js';
+import { icon as svg } from '../icons.js';
 
 export async function loadFolders() {
   state.folders = await api('/folders');
@@ -32,7 +33,7 @@ export function renderLibrary() {
         (f) =>
           item({
             active: v.type === 'folder' && v.id === f.id,
-            type: 'folder', id: f.id, icon: '📁', label: f.name,
+            type: 'folder', id: f.id, icon: svg('folder'), label: f.name,
             del: true, indent: 0.55 + depth * 0.8,
           }) + tree(f.id, depth + 1)
       )
@@ -40,33 +41,35 @@ export function renderLibrary() {
 
   $('#library-nav').innerHTML = `
     <div class="lib-section">
-      ${item({ active: v.type === 'all', type: 'all', icon: '📋', label: 'All notes' })}
-      ${item({ active: v.type === 'unfiled', type: 'unfiled', icon: '🏠', label: 'Unfiled' })}
+      ${item({ active: v.type === 'all', type: 'all', icon: svg('all'), label: 'All notes' })}
+      ${item({ active: v.type === 'unfiled', type: 'unfiled', icon: svg('unfiled'), label: 'Unfiled' })}
     </div>
     <div class="lib-section">
-      <div class="lib-section-title">Folders</div>
-      ${tree(null, 0)}
-      <button class="lib-add" data-action="new-folder">+ New folder</button>
+      <div class="lib-section-title">
+        <span>Folders</span>
+        <button class="lib-add" data-action="new-folder" title="New folder" aria-label="New folder">${svg('plus')}</button>
+      </div>
+      ${tree(null, 0) || '<p class="hint">No folders yet.</p>'}
     </div>
     <div class="lib-section">
       <div class="lib-section-title">Tags</div>
       ${state.tags.map((t) =>
         item({
           active: v.type === 'tag' && v.name === t.name,
-          type: 'tag', name: t.name, icon: '#', label: t.name, count: t.note_count,
+          type: 'tag', name: t.name, icon: svg('tag'), label: t.name, count: t.note_count,
         })
       ).join('') || '<p class="hint">Tag notes from the editor.</p>'}
     </div>
     <div class="lib-section">
       <div class="lib-section-title">Claude</div>
       <div class="lib-item ${v.type === 'pushed' ? 'active' : ''}" role="button" tabindex="0" data-type="pushed">
-        <span class="lib-icon">🤖</span><span class="lib-label">From Claude</span>
+        <span class="lib-icon">${svg('from')}</span><span class="lib-label">From Claude</span>
         <span class="badge">${state.pushedUnread || ''}</span>
       </div>
-      ${item({ active: v.type === 'outbox', type: 'outbox', icon: '✉', label: 'For Claude' })}
+      ${item({ active: v.type === 'outbox', type: 'outbox', icon: svg('send'), label: 'For Claude' })}
     </div>
     <div class="lib-section">
-      ${item({ active: v.type === 'archive', type: 'archive', icon: '🗄', label: 'Archive' })}
+      ${item({ active: v.type === 'archive', type: 'archive', icon: svg('archive'), label: 'Archive' })}
     </div>
   `;
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#1f2430" />
+  <meta name="theme-color" content="#ffffff" />
   <title>noted</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -30,58 +30,65 @@
 
     <aside class="pane pane-library">
       <header class="pane-header">
+        <span class="app-mark" aria-hidden="true">n</span>
         <span class="app-title">noted</span>
       </header>
       <nav class="pane-scroll library-nav" id="library-nav"></nav>
       <footer class="pane-footer">
-        <button class="lib-item" id="settings-btn"><span class="lib-icon">⚙</span><span class="lib-label">Settings</span></button>
+        <button class="lib-item" id="settings-btn"><span class="lib-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="lib-label">Settings</span></button>
       </footer>
     </aside>
 
     <section class="pane pane-list">
       <header class="pane-header">
-        <button class="icon-btn back-btn menu-btn" id="back-to-library" aria-label="Open library">☰</button>
+        <button class="icon-btn back-btn menu-btn" id="back-to-library" aria-label="Open library"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
         <h2 class="list-title" id="list-title">All notes</h2>
-        <button class="icon-btn" id="new-note" title="New note" aria-label="New note">＋</button>
+        <button class="icon-btn" id="new-note" title="New note" aria-label="New note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/><path d="M18 3.5a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4 9 15l.6-3.5z"/></svg></button>
       </header>
       <div class="search-row" id="search-row">
-        <input id="search" type="search" placeholder="Search, or #tag…" />
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="search" type="search" placeholder="Search, or #tag…" aria-label="Search notes" />
       </div>
       <div id="list-body" class="pane-scroll list-body"></div>
-      <button class="fab" id="fab-new-note" aria-label="New note">＋</button>
+      <button class="fab" id="fab-new-note" aria-label="New note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/><path d="M18 3.5a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4 9 15l.6-3.5z"/></svg></button>
     </section>
 
     <div class="scrim" id="scrim" aria-hidden="true"></div>
 
     <main class="pane pane-editor editor empty" id="editor">
       <header class="pane-header editor-header">
-        <button class="icon-btn back-btn" id="back-to-list" aria-label="Back to list">‹</button>
+        <button class="icon-btn back-btn" id="back-to-list" aria-label="Back to list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="saved-state" id="saved-state"></span>
         <span class="editor-actions">
           <button class="format-toggle" id="format-toggle" title="Toggle format" aria-label="Toggle format">TXT</button>
-          <button class="icon-btn" id="preview-toggle" title="Toggle preview" aria-label="Toggle preview">👁</button>
-          <button class="icon-btn" id="convert-pushed" title="Convert to editable note" aria-label="Convert to note">📋</button>
+          <span class="view-switch" id="view-switch" role="group" aria-label="View mode">
+            <button type="button" data-mode="write" aria-pressed="true"><span class="vs-write">Write</span><span class="vs-source">Source</span></button>
+            <button type="button" data-mode="read" aria-pressed="false">Read</button>
+          </span>
           <span class="more-wrap">
-            <button class="icon-btn more-toggle" id="more-toggle" title="More" aria-label="More actions" aria-haspopup="true">⋯</button>
+            <button class="icon-btn more-toggle" id="more-toggle" title="More" aria-label="More actions" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.8"/></svg></button>
             <span class="more-menu" id="more-menu">
-              <button class="icon-btn" id="archive-note" title="Archive" aria-label="Archive note"><span class="mi">🗄</span><span class="ml">Archive</span></button>
-              <button class="icon-btn" id="download-note" title="Download" aria-label="Download note"><span class="mi">⬇</span><span class="ml">Download</span></button>
-              <button class="icon-btn" id="delete-note" title="Delete" aria-label="Delete note"><span class="mi">🗑</span><span class="ml">Delete</span></button>
+              <button class="icon-btn" id="archive-note" title="Archive" aria-label="Archive note"><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span><span class="ml">Archive</span></button>
+              <button class="icon-btn" id="download-note" title="Download" aria-label="Download note"><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg></span><span class="ml">Download</span></button>
+              <button class="icon-btn" id="delete-note" title="Delete" aria-label="Delete note"><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/></svg></span><span class="ml">Delete</span></button>
             </span>
           </span>
         </span>
       </header>
-      <div id="readonly-banner" class="readonly-banner">Read-only — from Claude. Click 📋 to convert into an editable note.</div>
+      <div id="readonly-banner" class="readonly-banner">
+        <span>Read-only</span>
+        <button type="button" id="convert-pushed">Save as my note</button>
+      </div>
       <div class="editor-body">
-        <input id="note-title" placeholder="Untitled" />
+        <div class="note-meta" id="editor-footer"></div>
+        <input id="note-title" placeholder="Untitled" aria-label="Title" />
         <div id="tag-row" class="tag-row"></div>
-        <textarea id="note-content" placeholder="Start writing…"></textarea>
+        <textarea id="note-content" placeholder="Start writing…" aria-label="Note"></textarea>
         <div id="note-preview" class="note-preview"></div>
       </div>
-      <footer class="pane-footer editor-footer" id="editor-footer"></footer>
       <div id="editor-empty" class="editor-empty">
         <div class="editor-empty-inner">
-          <div class="editor-empty-icon">✎</div>
+          <div class="editor-empty-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/><path d="M18 3.5a1.9 1.9 0 0 1 2.7 2.7L12.5 14.4 9 15l.6-3.5z"/></svg></div>
           <p>No note open</p>
           <button id="empty-new-note">New note</button>
         </div>
